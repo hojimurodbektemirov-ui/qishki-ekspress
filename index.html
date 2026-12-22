@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Qishki Ekspress</title>
+<meta name="claude:search" content="Qishki Ekspress: O'zbekiston o'quvchilari uchun 28 kunlik qishki ta'til platformasi. 3D poyezd Andijondan Mo'ynoqqacha 14 hudud bo'ylab yuradi, har kuni takrorlash savollari, bitta o'yin va bitta uy topshirig'i beriladi. Winter holiday learning app, spaced repetition quiz, educational games, scroll-driven 3D train.">
+<meta name="description" content="28 kunlik qishki ta'til uchun platforma: har kuni takrorlash, bitta o'yin va bitta uy topshirig'i.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#28b9c4">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Onest:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#kun">Asosiy qismga o'tish</a>
+<header id="top">
+  <a class="logo" href="#bosh"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M5 4h4v5h9V2h13v3h-2v12H3V9h2z" fill="currentColor"/><path d="M21 5h5v4h-5z" fill="#ffc72e"/><circle cx="9" cy="19" r="4" fill="#ffc72e"/><circle cx="24" cy="19" r="4" fill="#ffc72e"/></svg>Qishki Ekspress</a>
+  <nav class="n-land" aria-label="Sahifa bo'limlari"><a href="#kun">Bir kun</a><a href="#xotira">Xotira</a><a href="#vagonlar">O'yinlar</a><a href="#ota-ona">Ota-onalarga</a></nav>
+  <nav class="n-app" aria-label="Platforma"><a href="#bugun"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Bugun</a><a href="#oyinlar"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 13h7v7h-7zM16.500 4l3.500 3.500-3.500 3.500L13 7.500zM7.500 13a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/></svg>O'yinlar</a><a href="#pasport"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM12 7a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM9 17.500h6"/></svg>Pasport</a><a href="#natija"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg>Natija</a></nav>
+  <a class="btn small" id="go" href="#chipta">Chipta olish</a>
+</header>
+
+<main id="land">
+  <section id="bosh" aria-label="Sayohat">
+    <div class="stage">
+      <canvas id="scene" role="img" aria-label="Qizil poyezd qorli yo'lda O'zbekiston hududlari bo'ylab ketmoqda"></canvas>
+      <div class="hero">
+        <h1>Kanikul poyezdi yo'lga chiqdi</h1>
+        <p>28 kun, 14 hudud. Har kuni o'tilgan mavzularni takrorlaysan, bitta o'yin o'ynaysan va uyda bitta qiziq ish qilasan.</p>
+        <div class="row"><a class="btn" href="#chipta" data-go>Chipta olish</a><button class="btn ghost" id="whistle" type="button">Hushtak chalish</button></div>
+      </div>
+      <article class="station" id="station" aria-live="polite" hidden><h2></h2><p class="where"></p><p class="fact"></p></article>
+      <div class="route" id="route" role="group" aria-label="Bekatlar"></div>
+    </div>
+  </section>
+
+  <section id="kun" class="wrap">
+    <h2>Bir kun, uch vazifa</h2>
+    <p class="lead">Hammasi bitta chiptada. Uchala qismini bajarsang, pasportingga shu bekatning muhri tushadi.</p>
+    <div class="ticket" id="demo"></div>
+  </section>
+
+  <section id="xotira">
+    <div class="wrap">
+      <div class="two"><h2>Takrorlanmagan mavzu qish bilan birga erib ketadi</h2>
+      <p class="lead">Ustun — ta'tilning bir kuni, balandligi — mavzuning qancha qismi esda qolgani. Ustunlarga bosib, takrorlash kunlarini o'zing tanla.</p></div>
+      <div class="bars" id="bars" role="group" aria-label="Takrorlash kunlari"></div>
+      <div class="axis"><span>21-dekabr</span><span>Yangi yil</span><span>17-yanvar</span></div>
+      <div class="memrow"><p class="big" aria-live="polite"><b id="keep"></b><span>17-yanvarda esda qolgani</span></p>
+      <div class="row"><button class="btn ghost light" data-mem="none" type="button">Takrorsiz ko'rish</button><button class="btn yellow" data-mem="plan" type="button">Ekspress jadvalini qo'yish</button></div></div>
+      <p class="note">Bu unutish egri chizig'ining soddalashtirilgan modeli, aniq o'lchov emas. Ekspress ham savollarni shu tamoyilda qaytaradi: 1, 3, 7 va 14 kundan keyin.</p>
+    </div>
+  </section>
+
+  <section id="vagonlar">
+    <div class="wrap"><h2>To'rtta vagon, to'rtta o'yin</h2><p class="lead">Chiptasiz ham o'ynab ko'rsa bo'ladi. Vagonni tanla.</p></div>
+    <div class="train" id="train" tabindex="0" aria-label="O'yinlar poyezdi"></div>
+  </section>
+
+  <section id="ota-ona" class="wrap">
+    <h2>Ota-onalarga</h2>
+    <div class="two">
+      <div><p class="lead">Farzandingiz kuniga taxminan 15 daqiqa ekran oldida ishlaydi, keyin platformaning o'zi uni ekransiz topshiriqqa yuboradi.</p>
+      <p>"Natija" bo'limida qaysi fan mustahkam, qaysi biri takror talab qilishi ko'rinadi. Hisobotni bitta tugma bilan nusxalab, oila guruhiga yuborish mumkin.</p></div>
+      <div class="faq">
+        <details open><summary>Ro'yxatdan o'tish kerakmi?</summary><p>Yo'q. Telefon raqami ham, parol ham so'ralmaydi. Faqat ism va sinf yoziladi.</p></details>
+        <details><summary>Ma'lumotlar qayerda saqlanadi?</summary><p>Faqat shu qurilmaning brauzerida. Brauzer xotirasi tozalansa, natijalar ham o'chadi. Boshqa telefonda sayohat boshidan boshlanadi.</p></details>
+        <details><summary>Bir kun qolib ketsa-chi?</summary><p>O'tgan bekatlar ochiq qoladi, ularni istalgan kuni bajarish mumkin. Kelajakdagi bekatlar esa o'z kunida ochiladi.</p></details>
+        <details><summary>Savollar qaysi sinflar uchun?</summary><p>1–4, 5–7, 8–9 va 10–11-sinflar uchun alohida. Matematika, ona tili, ingliz tili, tabiiy fanlar, tarix va geografiya. Bu asosiy tushunchalarni takrorlash, darslik o'rnini bosmaydi.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="chipta">
+    <div class="wrap">
+      <h2>Chiptangni to'ldir</h2>
+      <form class="pass" id="form" novalidate>
+        <div class="p-main">
+          <div class="field"><label for="name">Yo'lovchi ismi</label><input id="name" maxlength="24" autocomplete="given-name" required aria-describedby="name-e"><p class="err" id="name-e" hidden>Chiptaga yozish uchun ismingni kirit.</p></div>
+          <fieldset><legend>Sinf</legend><div class="grades" id="grades"></div></fieldset>
+          <fieldset><legend>Qaysi fanlarni takrorlaysan?</legend><div class="subs" id="subs"></div><p class="err" id="subs-e" hidden>Kamida bitta fanni tanla.</p></fieldset>
+        </div>
+        <div class="p-stub"><p>Yo'nalish<b>Andijon – Mo'ynoq</b></p><p>Jo'nash<b>21-dekabr</b></p><p>Yetib borish<b>17-yanvar</b></p><button class="btn" type="submit">Poyezdga chiqish</button><i class="punch" aria-hidden="true"></i></div>
+      </form>
+    </div>
+  </section>
+  <footer><div class="wrap"><p><b>Qishki Ekspress</b> 2026–2027 o'quv yili qishki ta'tili uchun.</p><p>Ta'til sanalari Ta'lim va ilm-fan vazirining 128-son buyrug'iga asoslangan (<a href="https://www.gazeta.uz/oz/2026/12/16/holiday/">gazeta.uz</a>). Bu rasmiy davlat sayti emas.</p></div></footer>
+</main>
+
+<main id="app" class="wrap" hidden tabindex="-1"></main>
+<dialog id="play" aria-label="Mashq"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
