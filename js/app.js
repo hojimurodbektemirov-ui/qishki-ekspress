@@ -1,6 +1,7 @@
-import { START, DAYS, REGIONS, SUBJECTS, BANDS, bandOf, TASKS, WORDS, PAIRS, ORDERS, letters, poolIds, question, quick, shuffle, rnd } from './data.js';
+import { CREDITS, START, DAYS, REGIONS, SUBJECTS, BANDS, bandOf, TASKS, WORDS, PAIRS, ORDERS, letters, poolIds, question, quick, shuffle, rnd } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ALT = ["Andijon jome masjidi majmuasining yog'och ustunli ayvoni", "Namangan gullar festivalidagi gulzor", "Qo'qondagi Xudoyorxon o'rdasi", "Qishda qor bosgan Chimyon cho'qqisi", "Ko'l ortidagi Toshkent teleminorasi", "Sirdaryo ustida quyosh botishi", "Zomin milliy bog'idagi archazor va tog'lar", "Samarqanddagi Registon maydoni", "Shahrisabzdagi Oqsaroy qoldiqlari", "Fayoztepadagi stupa gumbazi", "Buxorodagi Minorai Kalon kechqurun", "Raboti Malik karvonsaroyi peshtoqi", "Xivadagi Kalta Minor tongda", "Mo'ynoqdagi qumda qolgan kema"];
 const uz = s => String(s).replace(/([oOgG])'/g, '$1‘').replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’');
 const t = s => uz(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -45,9 +46,8 @@ function pick(n = 10) {
 
 // ---------- mashq oynasi ----------
 const dlg = $('#play'); let cleanup = null;
-const loco = '<svg viewBox="0 0 34 24" aria-hidden="true"><path d="M5 4h4v5h9V2h13v3h-2v12H3V9h2z" fill="currentColor"/><circle cx="9" cy="19" r="4" fill="#17205c"/><circle cx="24" cy="19" r="4" fill="#17205c"/></svg>';
-function frame(p) { dlg.innerHTML = `<div class="pl"><div class="bar"><button class="x" type="button" aria-label="Yopish">×</button><div class="prog">${loco}</div></div><div class="body"></div></div>`; $('.x', dlg).onclick = () => dlg.close(); prog(p); if (!dlg.open) dlg.showModal(); return $('.body', dlg); }
-const prog = p => { $('.prog svg', dlg).style.left = `calc(${p} * (100% - 44px))`; };
+function frame(p) { dlg.innerHTML = `<div class="pl"><div class="bar"><button class="x" type="button" aria-label="Yopish">×</button><div class="prog"><i></i></div></div><div class="body"></div></div>`; $('.x', dlg).onclick = () => dlg.close(); prog(p); if (!dlg.open) dlg.showModal(); return $('.body', dlg); }
+const prog = p => { $('.prog i', dlg).style.width = p * 100 + '%'; };
 const stopGame = () => { cleanup?.(); cleanup = null; };
 dlg.addEventListener('close', () => { stopGame(); route(); });
 function finish(big, title, text, buttons) {
@@ -82,10 +82,10 @@ dlg.addEventListener('keydown', e => { const o = $$('.opt:not([disabled])', dlg)
 
 // ---------- o'yinlar ----------
 const GAMES = [
-  { id: 'hisob', n: "Tez hisob", d: "60 soniyada nechta misol yechasan?", c: '#1b35a8', w: '<b>7</b>×<b>8</b>=<b class="y">?</b>', run: gHisob },
-  { id: 'soz', n: "So'z vagonlari", d: "Aralashib ketgan harflardan so'z yig'.", c: '#d3193a', w: '<b>r</b><b>o</b><b>b</b><b>h</b><b class="y">a</b>', run: gSoz },
-  { id: 'juft', n: "Juftlik", d: "Yopiq kartalar ichidan bir-biriga mosini top.", c: '#0a7571', w: '<b class="y">snow</b><b class="y">qor</b><b>?</b>', run: gJuft },
-  { id: 'tartib', n: "Tartib", d: "Vagonlarni to'g'ri ketma-ketlikda ula.", c: '#ffc72e', f: '#17205c', w: '<b>1336</b><b>1526</b><b class="y">1991</b>', run: gTartib },
+  { id: 'hisob', n: "Tez hisob", d: "60 soniyada nechta misol yechasan?", w: '<div class="pv"><b>7</b>×<b>8</b>=<b class="y">?</b></div>', run: gHisob },
+  { id: 'soz', n: "So'z yig'ish", d: "Aralashib ketgan harflardan so'z yig'.", w: '<div class="pv"><b class="y">b</b><b class="y">a</b><b>h</b><b>o</b><b>r</b></div>', run: gSoz },
+  { id: 'juft', n: "Juftlik", d: "Yopiq kartalar ichidan bir-biriga mosini top.", w: '<div class="pv duo"><b>snow</b><b>qor</b><b class="y"></b><b class="y"></b></div>', run: gJuft },
+  { id: 'tartib', n: "Tartib", d: "Voqea va sonlarni to'g'ri ketma-ketlikda joylashtir.", w: '<div class="pv col"><b>1336</b><b>1526</b><b class="y">1991</b></div>', run: gTartib },
 ];
 const gband = () => S.grade ? bandOf(S.grade) : 1;
 const gameOf = d => GAMES[(d - 1) % 4];
@@ -134,13 +134,13 @@ function gJuft() {
 function gTartib() {
   const set = shuffle(ORDERS[gband()]).slice(0, 4); let i = 0, clean = 0;
   const round = () => {
-    if (i === set.length) return endGame('tartib', clean, "Xatosiz ulangan sostavlar, 4 tadan", "Poyezd yo'lga tayyor");
+    if (i === set.length) return endGame('tartib', clean, "Xatosiz tuzilgan qatorlar, 4 tadan", "Hammasi o'z joyida");
     const [title, seq] = set[i], mix = shuffle(seq); let n = 0, bad = false; const b = frame(i / set.length);
     b.innerHTML = `<div><h2>${t(title)}</h2><p class="lead">Birinchisidan boshlab, tartib bilan bos.</p></div><div class="ord">${mix.map(x => `<button type="button">${t(x)}</button>`).join('')}</div>`;
     $$('.ord button', b).forEach((e, k) => e.onclick = () => { if (e.dataset.n) return; if (mix[k] === seq[n]) { e.dataset.n = ++n; if (n === seq.length) { if (!bad) clean++; i++; const id = setTimeout(round, 900); cleanup = () => clearTimeout(id); } } else { bad = true; e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); } });
   }; round();
 }
-const trainHTML = () => GAMES.map(g => `<article class="car" style="--c:${g.c};--f:${g.f || '#fff'}"><div class="in"><div class="win" aria-hidden="true">${g.w}</div><h3>${t(g.n)}</h3><p>${t(g.d)}${S.best[g.id] ? ` Rekording: ${S.best[g.id]}.` : ''}</p><button class="btn" type="button" data-play="${g.id}" aria-label="${t(g.n)} o‘yinini boshlash">O‘ynash</button></div></article>`).join('');
+const gamesHTML = () => GAMES.map(g => `<article class="gm"><div aria-hidden="true">${g.w}</div><h3>${t(g.n)}</h3><p>${t(g.d)}${S.best[g.id] ? ` Rekording: ${S.best[g.id]}.` : ''}</p><button class="btn" type="button" data-play="${g.id}" aria-label="${t(g.n)} o‘yinini boshlash">O‘ynash</button></article>`).join('');
 document.addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p) play(p.dataset.play, +p.dataset.day || 0); });
 
 // ---------- platforma sahifalari ----------
@@ -149,61 +149,65 @@ const VIEWS = {
   bugun() {
     const d = viewDay || today(), r = REGIONS[reg(d)], x = S.days[d] || {}, g = gameOf(d), k = TASKS[d - 1], due = dueList().length, late = d !== today(), n = stamps();
     const going = S.sess && S.sess.day === d;
-    app.innerHTML = `<h1>${late ? t(`${date(d)}, ${d}-kun`) : `Salom, ${t(S.name)}`}</h1>
-    <div class="today"><article class="card pc"><img src="img/${reg(d)}.jpg" alt="${t(r[0])} manzarasi" width="720" height="448"><div><h2>${t(r[0])}</h2><p><b>${t(`${r[1]}, ${date(d)}, ${d}-kun`)}</b></p><p>${t(r[2])}</p></div></article>
-    <div class="card jobs">
-      <div class="job"><h3>Esla</h3><p>${x.quiz != null ? `Natijang: 10 tadan ${x.quiz}.` : '10 ta savol, xatolari qayta so‘raladi.'}</p>${x.quiz != null ? '<span class="done-mark">Bajarildi</span>' : `<button class="btn" id="q" type="button">${going ? 'Davom etish' : 'Boshlash'}</button>`}</div>
-      <div class="job"><h3>O‘yna: ${t(g.n)}</h3><p>${t(g.d)}</p>${x.game ? '<span class="done-mark">Bajarildi</span>' : `<button class="btn" type="button" data-play="${g.id}" data-day="${d}">O‘ynash</button>`}</div>
-      <div class="job"><h3>Yasa: ${t(k[0])}</h3><p>${t(k[1])}</p>${x.task ? '<span class="done-mark">Bajarildi</span>' : '<button class="btn" id="tk" type="button">Bajardim</button>'}</div>
-    </div></div>
-    <div class="strip"><p><b>${n}/28</b>muhr yig‘ildi${full(d) ? `. ${t(r[0])} muhri senda.` : ''}</p><p><b>${due}</b>savol takror kutyapti</p>${late ? '<button class="btn yellow" id="back" type="button">Bugungi bekatga qaytish</button>' : '<button class="btn yellow" id="more" type="button">Qo‘shimcha mashq</button>'}</div>`;
+    app.innerHTML = `<section class="banner"><img src="img/${reg(d)}.jpg" alt="${t(ALT[reg(d)])}" width="1600" height="1000" data-alt="img/${reg(d)}-s.jpg"><h1 class="hi">${late ? t(`${date(d)}, ${d}-kun`) : `Salom, ${t(S.name)}. ${t(`Bugun ${date(d)}, ${d}-kun`)}`}</h1><div class="bt"><h2>${t(r[0])}</h2><p>${t(r[2])}</p></div></section>
+    <div class="jobs">
+      <div class="job ${x.quiz != null ? 'done' : ''}"><h3>Esla</h3><p>${x.quiz != null ? `Natijang: 10 tadan ${x.quiz}.` : '10 ta savol, xatolari qayta so‘raladi.'}</p>${x.quiz != null ? '<span class="done-mark">Bajarildi</span>' : `<button class="btn" id="q" type="button">${going ? 'Davom etish' : 'Boshlash'}</button>`}</div>
+      <div class="job ${x.game ? 'done' : ''}"><h3>O‘yna: ${t(g.n)}</h3><p>${t(g.d)}</p>${x.game ? '<span class="done-mark">Bajarildi</span>' : `<button class="btn" type="button" data-play="${g.id}" data-day="${d}">O‘ynash</button>`}</div>
+      <div class="job ${x.task ? 'done' : ''}"><h3>Yasa: ${t(k[0])}</h3><p>${t(k[1])}</p>${x.task ? '<span class="done-mark">Bajarildi</span>' : '<button class="btn" id="tk" type="button">Bajardim</button>'}</div>
+    </div>
+    <div class="strip"><p><b>${n}/28</b>muhr yig‘ildi${full(d) ? `. ${t(r[0])} muhri senda.` : ''}</p><p><b>${due}</b>savol takror kutyapti</p>${late ? '<button class="btn line" id="back" type="button">Bugungi bekatga qaytish</button>' : '<button class="btn line" id="more" type="button">Qo‘shimcha mashq</button>'}</div>`;
+    $('.banner img').onerror = e => { e.target.onerror = null; e.target.src = e.target.dataset.alt; };
     $('#q')?.addEventListener('click', () => startQuiz(d)); $('#more')?.addEventListener('click', () => startQuiz(0));
     $('#tk')?.addEventListener('click', () => { mark(d, 'task', true); VIEWS.bugun(); app.focus({ preventScroll: true }); });
     $('#back')?.addEventListener('click', () => { viewDay = 0; VIEWS.bugun(); });
   },
-  oyinlar() { app.innerHTML = `<h1>O‘yinlar</h1><p class="lead">Bugungi bekat o‘yini: ${t(gameOf(today()).n)}. Savollar ${BANDS[gband()]} darajasida.</p><div class="apptrain"><div class="train" tabindex="0" aria-label="O‘yinlar">${trainHTML()}</div><div class="trackline"></div></div>`; },
+  oyinlar() { app.innerHTML = `<h1>O‘yinlar</h1><p class="lead">Bugungi bekat o‘yini: ${t(gameOf(today()).n)}. Savollar ${BANDS[gband()]} darajasida.</p><div class="games">${gamesHTML()}</div>`; },
   pasport() {
     const now = today();
-    app.innerHTML = `<h1>${t(S.name)} pasporti</h1><p class="lead">${stamps() === DAYS ? 'Barcha 28 muhr yig‘ildi. Mo‘ynoqqa yetib kelding!' : `${stamps()} ta muhr bor, ${DAYS - stamps()} tasi yo‘lda. Qolib ketgan kunlarni ham bajarsa bo‘ladi.`}</p><div class="pp">${REGIONS.map((r, i) => { const ds = [i * 2 + 1, i * 2 + 2]; return `<article class="card ${ds[0] > now ? 'locked' : ''}"><img src="img/${i}.jpg" alt="" loading="lazy" width="720" height="448">${ds.map((d, k) => full(d) ? `<div class="stamp ${k ? 's2' : ''}" aria-hidden="true"><small>kun</small>${d}</div>` : '').join('')}<div class="b"><h3>${t(r[0])}</h3><p>${t(r[1])}</p><div class="d">${ds.map(d => `<button type="button" data-d="${d}" ${d > now ? 'disabled' : ''} class="${full(d) ? 'got' : d === now ? 'now' : ''}">${date(d)}</button>`).join('')}</div></div></article>`; }).join('')}</div>`;
+    app.innerHTML = `<h1>${t(S.name)} pasporti</h1><p class="lead">${stamps() === DAYS ? 'Barcha 28 muhr yig‘ildi. Mo‘ynoqqa yetib kelding!' : `${stamps()} ta muhr bor, ${DAYS - stamps()} tasi yo‘lda. Qolib ketgan kunlarni ham bajarsa bo‘ladi.`}</p><div class="pp">${REGIONS.map((r, i) => { const ds = [i * 2 + 1, i * 2 + 2], got = ds.filter(full).length; return `<article class="${ds[0] > now ? 'locked' : ''}"><div class="ph"><img src="img/${i}-s.jpg" alt="${t(ALT[i])}" loading="lazy" width="900" height="600">${got ? `<span>${got} ta muhr</span>` : ''}</div><h3>${t(r[0])}</h3><p>${t(r[1])}</p><div class="d">${ds.map(d => `<button type="button" data-d="${d}" ${d > now ? 'disabled' : ''} class="${full(d) ? 'got' : d === now ? 'now-d' : ''}">${date(d)}</button>`).join('')}</div></article>`; }).join('')}</div>`;
     $$('[data-d]', app).forEach(b => b.onclick = () => { viewDay = +b.dataset.d === now ? 0 : +b.dataset.d; keepDay = true; location.hash = 'bugun'; });
   },
   natija() {
     const st = S.subs.map(s => { const all = poolIds(bandOf(S.grade), [s]), seen = all.filter(i => S.srs[i]), v = Math.round(all.reduce((a, i) => a + Math.min(4, S.srs[i]?.b || 0), 0) / all.length / 4 * 100); return [s, v, seen.length, all.length]; });
     const tot = Object.values(S.srs).reduce((a, c) => [a[0] + c.ok, a[1] + c.ok + c.no], [0, 0]);
-    app.innerHTML = `<h1>Natija</h1><div class="stats"><section class="card"><h2 style="font-size:28px">Mavzular qanchalik mustahkam</h2>${st.map(([s, v, a, b]) => `<div class="meter"><p><span>${t(SUBJECTS[s][0])}</span><span>${v}%</span></p><div><i style="width:${v}%;background:${SUBJECTS[s][1]}"></i></div><small>${b} mavzudan ${a} tasi so‘ralgan</small></div>`).join('')}<p class="note" style="color:var(--soft)">Foiz har to‘g‘ri takrorda o‘sadi. Savol oraliq bilan to‘rt marta to‘g‘ri topilsa, 100% hisoblanadi.</p>
+    app.innerHTML = `<h1>Natija</h1><div class="stats"><section class="card"><h2>Mavzular qanchalik mustahkam</h2>${st.map(([s, v, a, b]) => `<div class="meter"><p><span>${t(SUBJECTS[s][0])}</span><span>${v}%</span></p><div><i style="width:${v}%"></i></div><small>${b} mavzudan ${a} tasi so‘ralgan</small></div>`).join('')}<p class="note">Foiz har to‘g‘ri takrorda o‘sadi. Savol oraliq bilan to‘rt marta to‘g‘ri topilsa, 100% hisoblanadi.</p>
     <div class="set"><button class="btn" id="copy" type="button">Hisobotni nusxalash</button><button class="link" id="edit" type="button">Sinf yoki fanni o‘zgartirish</button></div></section>
-    <section class="card"><h2 style="font-size:28px">Xatolar daftari</h2>${S.miss.length ? `<ul class="miss">${S.miss.slice(0, 12).map(m => `<li>${t(m.q)}<br><b>${t(m.a)}</b>. ${t(m.e)}</li>`).join('')}</ul>` : '<p class="lead">Hozircha bo‘sh. Xato qilgan savollaring javobi bilan shu yerda turadi, to‘g‘ri topsang o‘chadi.</p>'}</section></div>`;
+    <section class="card"><h2>Xatolar daftari</h2>${S.miss.length ? `<ul class="miss">${S.miss.slice(0, 12).map(m => `<li>${t(m.q)}<br><b>${t(m.a)}</b>. ${t(m.e)}</li>`).join('')}</ul>` : '<p class="lead">Hozircha bo‘sh. Xato qilgan savollaring javobi bilan shu yerda turadi, to‘g‘ri topsang o‘chadi.</p>'}</section></div>`;
     $('#copy').onclick = async () => { const s = uz(`Qishki Ekspress, ${date(today())}\n${S.name}, ${S.grade}-sinf\nMuhrlar: ${stamps()}/28\nTo'g'ri javoblar: ${tot[0]}/${tot[1]}\n${st.map(x => `${SUBJECTS[x[0]][0]}: ${x[1]}%`).join('\n')}`); try { await navigator.clipboard.writeText(s); toast("Hisobot nusxalandi. Endi uni guruhga qo'yish mumkin."); } catch { toast("Nusxalab bo'lmadi. Brauzer ruxsatini tekshir yoki ekranni suratga ol."); } };
     $('#edit').onclick = () => { fillForm(); location.hash = 'chipta'; };
   },
 };
 
 // ---------- yo'naltirish ----------
-let journey = null, scrollJ = () => { }, keepDay = false, last = '';
+let scrollJ = () => { }, keepDay = false, last = '';
 function route() {
   let h = location.hash.slice(1); const isApp = h in VIEWS && S.grade;
   if (h in VIEWS && !S.grade) { history.replaceState(null, '', '#chipta'); h = 'chipta'; }
   if (h === 'bugun' && !keepDay && last !== 'bugun') viewDay = 0; keepDay = false;
   document.body.classList.toggle('in-app', !!isApp); $('#land').hidden = !!isApp; app.hidden = !isApp;
   $$('.n-app a').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $$('#go,[data-go]').forEach(a => { a.href = S.grade ? '#bugun' : '#chipta'; a.textContent = S.grade ? 'Davom etish' : 'Chipta olish'; });
-  if (isApp) { VIEWS[h](); if (last !== h) scrollTo({ top: 0, behavior: 'instant' }); journey?.stop(); } else { $('#train').innerHTML = trainHTML(); if (h !== last || !last) document.getElementById(h)?.scrollIntoView(); scrollJ(); }
+  $$('#go,[data-go]').forEach(a => { a.href = S.grade ? '#bugun' : '#chipta'; a.textContent = S.grade ? 'Davom etish' : 'Boshlash'; });
+  if (isApp) { VIEWS[h](); if (last !== h) scrollTo({ top: 0, behavior: 'instant' }); } else { $('#games').innerHTML = gamesHTML(); cal(); if (h !== last || !last) document.getElementById(h)?.scrollIntoView(); scrollJ(); }
   last = h;
 }
 addEventListener('hashchange', () => { if (!isAppHash()) last = ''; route(); });
 const isAppHash = () => location.hash.slice(1) in VIEWS;
 
-// ---------- landing: chipta namunasi ----------
-{ const d = today(), k = TASKS[d - 1], g = gameOf(d);
-  const ask = () => { const q = question('mat:1:' + rnd(0, 4)); const b = $('#demo>div'); b.innerHTML = `<p class="t">Esla: 10 ta savol</p><h3 style="font-size:clamp(22px,2.500vw,30px)">${t(q.q)}</h3><div class="opts">${q.o.map(o => `<button class="opt" type="button">${t(o)}</button>`).join('')}</div><div class="why" aria-live="polite">Javobni tanla, izohi shu yerda chiqadi.</div>`; $$('.opt', b).forEach(e => e.onclick = () => { reveal(b, q, e); $('.why', b).innerHTML = `${t(q.e)} <button class="link" type="button">Boshqa savol</button>`; $('.why .link', b).onclick = ask; }); };
-  $('#demo').innerHTML = `<div></div><div><p class="t">O‘yna: har kuni boshqasi</p><h3>${t(g.n)}</h3><p>${t(g.d)}</p><button class="btn small" type="button" data-play="${g.id}">O‘ynab ko‘rish</button></div><div><p class="t">Yasa: ekransiz ish</p><h3>${t(k[0])}</h3><p>${t(k[1])}</p></div>`; ask(); }
+// ---------- landing: bugungi kun namunasi ----------
+{ const d = today(), k = TASKS[d - 1], g = gameOf(d), r = REGIONS[reg(d)];
+  $('#now').innerHTML = `<img src="img/${reg(d)}-s.jpg" alt="" width="104" height="120"><div><small>Bugun, ${t(date(d))}</small><b>${t(r[0])}</b><span>Esla: 10 ta savol</span><span>O‘yna: ${t(g.n)}</span><span>Yasa: ${t(k[0])}</span></div>`;
+  $('#demo').innerHTML = `<div class="b-q"></div><div class="b-t"><img src="img/2-s.jpg" alt="${t(ALT[2])}" loading="lazy" width="900" height="390"><p class="t">Yasa: ekransiz ish</p><h3>${t(TASKS[4][0])}</h3><p>${t(TASKS[4][1])}</p></div>
+  <div class="b-g"><p class="t">O‘yna: har kuni boshqasi</p><h3>${t(g.n)}</h3><div aria-hidden="true">${g.w}</div><button class="btn white" type="button" data-play="${g.id}">O‘ynab ko‘rish</button></div>
+  <div class="b-c"><p class="t">Pasport: 28 kun, 28 muhr</p><h3>Qolib ketgan kunni keyin ham bajarsa bo‘ladi</h3><div class="cal" id="cal" role="img"></div></div>`;
+  const ask = () => { const q = question('mat:1:' + rnd(0, 4)), b = $('.b-q'); b.innerHTML = `<p class="t">Esla: 10 ta savol</p><h3>${t(q.q)}</h3><div class="opts">${q.o.map(o => `<button class="opt" type="button">${t(o)}</button>`).join('')}</div><div class="why" aria-live="polite">Javobni tanla, izohi shu yerda chiqadi.</div>`; $$('.opt', b).forEach(e => e.onclick = () => { reveal(b, q, e); $('.why', b).innerHTML = `${t(q.e)} <button class="link" type="button">Boshqa savol</button>`; $('.why .link', b).onclick = ask; }); }; ask(); }
+function cal() { const n = today(); $('#cal').innerHTML = Array.from({ length: DAYS }, (_, i) => `<i class="${full(i + 1) ? 'got' : i + 1 === n ? 'is' : i + 1 < n ? 'past' : ''}">${dayAt(i + 1).getDate()}</i>`).join(''); $('#cal').setAttribute('aria-label', uz(`${stamps()} ta muhr yig'ilgan, bugun ${n}-kun`)); }
+$('#credits').innerHTML = CREDITS.map(c => `<li>${t(c[0])}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[1].replace(/ /g, '_'))}">${c[2].replace(/</g, '&lt;')}</a>, ${c[4] ? `<a href="${c[4]}">${c[3]}</a>` : c[3]}${c[5] ? ', ' + t(c[5]) : ''}</li>`).join('') + '<li>Suratlar o‘lchami kichraytirilgan, ba’zilari kesilgan. Manba: Wikimedia Commons.</li>';
 
 // ---------- landing: xotira modeli ----------
 { let rep = new Set(); const el = $('#bars'); el.innerHTML = Array.from({ length: DAYS }, (_, i) => `<button type="button"><i></i></button>`).join('');
   const draw = () => { let s = 12, from = 1, v = 1; $$('button', el).forEach((b, i) => { const d = i + 1; v = Math.exp(-(d - from) / s); if (rep.has(d)) { s *= 2.1; from = d; v = 1; } b.classList.toggle('rep', rep.has(d)); b.firstChild.style.height = Math.max(3, v * 100) + '%'; b.setAttribute('aria-pressed', rep.has(d)); b.setAttribute('aria-label', `${date(d)}: ${Math.round(v * 100)}% esda`); }); $('#keep').textContent = Math.round(v * 100) + '%'; };
   $$('button', el).forEach((b, i) => b.onclick = () => { const d = i + 1; if (d === 1) return toast("21-dekabr — mavzuni oxirgi marta o'rgangan kun."); rep.has(d) ? rep.delete(d) : rep.add(d); draw(); });
   $$('[data-mem]').forEach(b => b.onclick = () => { rep = new Set(b.dataset.mem === 'plan' ? [2, 5, 12, 26] : []); draw(); }); draw(); }
-$('#train').insertAdjacentHTML('afterend', '<div class="trackline"></div>');
 
 // ---------- chipta formasi ----------
 $('#grades').innerHTML = Array.from({ length: 11 }, (_, i) => `<label><input type="radio" name="grade" id="grade-${i + 1}" value="${i + 1}" ${i === 4 ? 'checked' : ''}>${i + 1}</label>`).join('');
@@ -217,31 +221,25 @@ form.onsubmit = e => {
   e.preventDefault(); const name = nameI.value.trim(), subs = $$('#subs :checked').map(i => i.value);
   $('#name-e').hidden = !!name; $('#subs-e').hidden = !!subs.length; if (!name) return nameI.focus(); if (!subs.length) return $('#subs input').focus();
   const g = +$('#grades :checked').value; if (g !== S.grade || subs.join() !== S.subs.join()) S.sess = null;
-  Object.assign(S, { name, grade: g, subs }); save(); form.classList.add('punched'); whistle(); setTimeout(() => { form.classList.remove('punched'); location.hash = 'bugun'; }, calm ? 0 : 650);
+  Object.assign(S, { name, grade: g, subs }); save(); location.hash = 'bugun';
 };
 
-// ---------- hushtak ----------
-let ac; function whistle() { journey?.whistle(); try { ac ??= new AudioContext(); const n = ac.currentTime, g = ac.createGain(); g.connect(ac.destination); g.gain.setValueAtTime(0, n); for (const [a, b] of [[0, .22], [.34, .75]]) { g.gain.linearRampToValueAtTime(.07, n + a + .04); g.gain.setValueAtTime(.07, n + b); g.gain.linearRampToValueAtTime(0, n + b + .09); } for (const f of [523, 659, 784]) { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f * .97, n); o.frequency.linearRampToValueAtTime(f, n + .1); o.connect(g); o.start(n); o.stop(n + 1); } } catch { } }
-$('#whistle').onclick = whistle; $('#scene').onclick = whistle;
-
-// ---------- 3D sayohat ----------
-{ const sec = $('#bosh'), stage = $('.stage'), card = $('#station'), rt = $('#route'); let cur = -1;
-  card.hidden = false;
-  rt.innerHTML = REGIONS.map((r, i) => `<button type="button" aria-label="${t(r[0])}" title="${t(r[0])}"></button>`).join('');
-  const span = () => sec.offsetHeight - innerHeight, HEAD = .05; // boshida sarlavha turadi
-  $$('button', rt).forEach((b, i) => b.onclick = () => scrollTo({ top: sec.offsetTop + (i ? HEAD + i / 13 * (1 - HEAD) : HEAD * .9) * span(), behavior: calm ? 'instant' : 'smooth' }));
+// ---------- yo'nalish: skroll bilan almashadigan suratlar ----------
+{ const sec = $('#yol'), box = $('#shots'), pl = $('.place'), rt = $('#route'), top = $('#top'); let cur = -1; const N = REGIONS.length;
+  rt.innerHTML = REGIONS.map(r => `<button type="button" aria-label="${t(r[0])}" title="${t(r[0])}"></button>`).join('');
+  box.innerHTML = REGIONS.map((_, i) => `<img alt="" data-src="img/${i}.jpg" ${i ? 'style="clip-path:inset(0 0 0 100%)"' : ''}>`).join('');
+  const im = $$('img', box), bt = $$('button', rt), span = () => sec.offsetHeight - innerHeight;
+  const load = i => { const e = im[i]; if (e?.dataset.src) { e.src = e.dataset.src; delete e.dataset.src; } };
+  bt.forEach((b, i) => b.onclick = () => scrollTo({ top: sec.offsetTop + (i + .3) / N * span(), behavior: calm ? 'instant' : 'smooth' }));
   scrollJ = () => {
-    if ($('#land').hidden) return; const raw = (scrollY - sec.offsetTop) / span(), on = raw < 1 + innerHeight / span();
-    if (on && !document.hidden) journey?.start(); else journey?.stop();
-    const p = Math.min(1, Math.max(0, (raw - HEAD) / (1 - HEAD))); stage.classList.toggle('moving', raw > HEAD * .6);
-    // har bekatda bir oz sekinlashadi
-    const x = p * 13, f = Math.floor(x), q = x - f, e = q * q * q * (q * (q * 6 - 15) + 10); journey?.set((f + e * .75 + q * .25) / 13);
-    const i = Math.min(13, Math.round(x)); if (i !== cur) { cur = i; const r = REGIONS[i]; $('h2', card).textContent = uz(r[0]); $('.where', card).textContent = uz(`${r[1]}, ${date(i * 2 + 1)} va ${date(i * 2 + 2)}`); $('.fact', card).textContent = uz(r[2]); $$('button', rt).forEach((b, k) => { b.classList.toggle('past', k <= i); k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); if (stage.dataset.flat) stage.style.backgroundImage = `url(img/${i}.jpg)`; }
+    top.classList.toggle('over', !$('#land').hidden && scrollY < sec.offsetTop + sec.offsetHeight - 220); if ($('#land').hidden) return;
+    const raw = (scrollY - sec.offsetTop) / span(); if (raw < -1.2 / 6.6 || raw > 1.2) return;
+    const x = Math.min(N - .001, Math.max(0, raw * N)), f = Math.floor(x), q = x - f, k = f < N - 1 ? Math.max(0, (q - .58) / .42) : 0, e = k * k * (3 - 2 * k), i = e > .5 ? f + 1 : f;
+    load(f); load(f + 1); load(f + 2);
+    im.forEach((m, j) => { const v = j <= f ? 0 : j === f + 1 ? (calm ? (e > .5 ? 0 : 100) : (1 - e) * 100) : 100; m.style.clipPath = `inset(0 0 0 ${v}%)`; m.style.visibility = j < f || j > f + 1 ? 'hidden' : ''; if (!calm) m.style.transform = j === f + 1 ? `scale(${1.14 - .06 * e})` : `scale(${1.08 - .08 * q})`; });
+    bt.forEach((b, j) => b.style.setProperty('--p', j < f ? 1 : j === f ? q : 0));
+    if (i !== cur) { const was = cur; cur = i; const r = REGIONS[i]; $('#p-name').textContent = uz(r[0]); $('#p-where').textContent = uz(`${r[1]}, ${date(i * 2 + 1)} va ${date(i * 2 + 2)}`); $('#p-fact').textContent = uz(r[2]); bt.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); if (was >= 0) { pl.classList.remove('in'); void pl.offsetWidth; pl.classList.add('in'); } }
   };
-  const flat = () => { journey = null; stage.dataset.flat = 1; $('#scene').hidden = true; stage.style.backgroundImage = `url(img/${Math.max(0, cur)}.jpg)`; };
-  addEventListener('scroll', scrollJ, { passive: true }); addEventListener('resize', scrollJ); document.addEventListener('visibilitychange', scrollJ);
-  if (!calm) stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') journey?.point(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); });
-  route();
-  import('./scene.js').then(m => { journey = m.createJourney($('#scene'), { still: calm, onLost: flat }); scrollJ(); }).catch(e => { console.warn('3D ishlamadi, rasm ko‘rsatiladi', e); flat(); });
+  addEventListener('scroll', scrollJ, { passive: true }); addEventListener('resize', scrollJ); route();
 }
 if ('serviceWorker' in navigator && self === top && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });

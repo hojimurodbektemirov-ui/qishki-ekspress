@@ -7,13 +7,13 @@ export const REGIONS = [
   ["Farg'ona", "Farg'ona viloyati", "Qo'qondagi Xudoyorxon o'rdasi XIX asrda qurilgan, fasadi rangli koshin bilan qoplangan."],
   ["Chimyon", "Toshkent viloyati", "Katta Chimyon cho'qqisining balandligi 3309 metr."],
   ["Toshkent", "Toshkent shahri", "Toshkent teleminorasining balandligi 375 metr."],
-  ["Sirdaryo", "Sirdaryo viloyati", "Sirdaryo Markaziy Osiyodagi eng uzun daryo hisoblanadi."],
+  ["Sirdaryo", "Sirdaryo viloyati", "Sirdaryo Markaziy Osiyodagi eng uzun daryo hisoblanadi. Surat uning Qozog'istondagi qismida olingan."],
   ["Jizzax", "Jizzax viloyati", "Zomin tog'larida yuzlab yil yashaydigan archalar o'sadi."],
   ["Samarqand", "Samarqand viloyati", "Registondagi Ulug'bek madrasasi 1417–1420-yillarda qurilgan."],
   ["Shahrisabz", "Qashqadaryo viloyati", "Oqsaroy qurilishini Amir Temur 1380-yilda boshlatgan."],
   ["Termiz", "Surxondaryo viloyati", "Termiz yonidagi Fayoztepa qadimgi buddaviylik ibodatxonasi bo'lgan."],
   ["Buxoro", "Buxoro viloyati", "Minorai Kalon 1127-yilda qurilgan, balandligi qariyb 46 metr."],
-  ["Navoiy", "Navoiy viloyati", "Sarmishsoy darasidagi qoyalarda minglab qadimiy rasmlar saqlangan."],
+  ["Navoiy", "Navoiy viloyati", "Raboti Malik karvonsaroyi XI asrda qurilgan, hozir uning ulkan peshtoqi saqlangan."],
   ["Xiva", "Xorazm viloyati", "Ichan-qal'a 1990-yilda YUNESKO ro'yxatiga O'zbekistondan birinchi bo'lib kirgan."],
   ["Mo'ynoq", "Qoraqalpog'iston", "Mo'ynoq bir paytlar Orol dengizi bo'yidagi port shahar edi."],
 ];
@@ -337,4 +337,119 @@ export const ORDERS = [
   [["Kichikdan kattaga", ["−7", "−2", "0", "1/2", "3"]], ["Quyoshdan uzoqlashish tartibi", ["Merkuriy", "Venera", "Yer", "Mars", "Yupiter"]], ["Qadimdan hozirgacha", ["Avesto", "Spitamen", "Amir Temur", "Bobur", "Mustaqillik"]], ["Qisqadan uzunga", ["millimetr", "santimetr", "detsimetr", "metr", "kilometr"]], ["Hujayradan organizmgacha", ["hujayra", "to'qima", "a'zo", "a'zolar tizimi", "organizm"]], ["Kichikdan kattaga", ["10%", "1/4", "0,4", "1/2", "90%"]]],
   [["Tarixiy ketma-ketlik", ["Turk xoqonligi", "Somoniylar", "Mo'g'ul bosqini", "Amir Temur", "Shayboniylar"]], ["Kichikdan kattaga", ["√4", "√9", "√10", "2²", "2³"]], ["Atom raqami bo'yicha", ["vodorod", "geliy", "uglerod", "azot", "kislorod"]], ["Tezligi sekindan", ["piyoda", "velosiped", "avtomobil", "samolyot", "yorug'lik"]], ["Jahon tarixi", ["1492", "1789", "1914", "1939", "1945"]]],
   [["XX asr voqealari", ["Birinchi jahon urushi", "Ikkinchi jahon urushi", "BMT tuzilishi", "Berlin devori qulashi", "O'zbekiston mustaqilligi"]], ["Kichikdan kattaga", ["log₂ 2", "log₂ 8", "√16", "5", "2³"]], ["Biologik tuzilish tartibi", ["molekula", "organoid", "hujayra", "to'qima", "organ"]], ["Alkanlar, uglerod soni bo'yicha", ["metan", "etan", "propan", "butan", "pentan"]], ["To'lqin uzunligi, qisqadan", ["gamma", "rentgen", "ultrabinafsha", "ko'rinadigan nur", "radioto'lqin"]]]
+];
+
+export const CREDITS = [
+ [
+  "Andijon",
+  "Museum, Andijan Jame Mosque Complex, Uzbekistan.jpg",
+  "Petar Milošević",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Namangan",
+  "64-Namangan Xalqaro gullar festivali (005).jpg",
+  "Komilkhuja",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ ],
+ [
+  "Farg'ona",
+  "Khudayar Khan Palace, Kokand, Uzbekistan (Дворец Худояр-хана, Коканд, Узбекистан).jpg",
+  "Petar Milošević",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Chimyon",
+  "Chimgan Peak in Winter.JPG",
+  "Jabez",
+  "Public domain",
+  ""
+ ],
+ [
+  "Toshkent",
+  "HSA 9442.jpg",
+  "Murodbek Yusupov",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Sirdaryo (Qozog'istondagi qismi)",
+  "Syr Darya.jpg",
+  "Petar Milošević",
+  "CC BY-SA 3.0",
+  "https://creativecommons.org/licenses/by-sa/3.0"
+ ],
+ [
+  "Jizzax",
+  "Zaamin National Park, Uzbekistan.jpg",
+  "Mirzozominiy",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Samarqand",
+  "Registan square Samarkand.jpg",
+  "Ekrem Canli",
+  "CC BY-SA 3.0",
+  "https://creativecommons.org/licenses/by-sa/3.0"
+ ],
+ [
+  "Shahrisabz",
+  "Shakhrisabz Aksarai.jpg",
+  "Ymblanter",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Termiz",
+  "Археологический комплекс Фаязтепа. Реконструированный купол над буддисткой ступой.jpg",
+  "26D",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Buxoro",
+  "Bukhara by Pouria Afkhami aka pixoos 01.jpg",
+  "Pouria Afkhami (Pixoos)",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Navoiy",
+  "Rabati Malik caravanserai 03.jpg",
+  "Bernard Gagnon",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ ],
+ [
+  "Xiva",
+  "Kalta Minor, early morning, Khiva (4933934135).jpg",
+  "Fulvio Spada",
+  "CC BY-SA 2.0",
+  "https://creativecommons.org/licenses/by-sa/2.0"
+ ],
+ [
+  "Mo'ynoq",
+  "Aral Sea Moynaq Karakalpakstan Uzbekistan September 2025 Ph Khusen Rustamov- 12.jpg",
+  "Khusen Rustamov (Koshkinhome)",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Afrosiyob poyezdi",
+  "OTY Afrosiyob Jizzax - Gallaorol.jpg",
+  "Kabelleger",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ [
+  "Chorvoq qishda",
+  "Вид с Малого Чимгана на Чарвак.jpg",
+  "Галиев Ярослав",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ]
 ];

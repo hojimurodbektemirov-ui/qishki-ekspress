@@ -1,9 +1,13 @@
 # Qishki Ekspress
-28 kunlik qishki ta'til (21.12.2026 – 17.01.2027) uchun statik platforma. Build kerak emas.
 
-Ishga tushirish: `python3 -m http.server` va http://localhost:8000. Istalgan statik hostingga (masalan, GitHub Pages) papkani shundayligicha qo'yish mumkin.
+O'zbekiston o'quvchilari uchun 28 kunlik qishki ta'til platformasi (21-dekabr 2026 – 17-yanvar 2027). Har kuni bitta bekat va uch vazifa: 10 ta takrorlash savoli, bitta o'yin, bitta ekransiz uy topshirig'i.
 
-- `js/data.js` — savollar, topshiriqlar, so'zlar, sanalar (`START`, `DAYS`)
-- `js/app.js` — takrorlash tizimi, o'yinlar, sahifalar
-- `js/scene.js` — Three.js sahnasi
-- Natijalar faqat brauzerning localStorage xotirasida saqlanadi.
+Sayt: https://xojimurodbektemirov.uz/qishki-ekspress/
+
+- Oddiy HTML, CSS va ES modullar, yig'ish bosqichi yo'q. Istalgan statik server bilan ochiladi: `python3 -m http.server`.
+- Savollar va matnlar: `js/data.js`. Savol tartibini o'zgartirmang: o'quvchi natijasi savol raqamiga bog'langan, yangisini ro'yxat oxiriga qo'shing.
+- Natijalar faqat brauzerda (localStorage) saqlanadi.
+- Fayllar o'zgarsa, `sw.js` dagi `V` raqamini oshiring.
+- `main` ga yuborilgan har o'zgarish GitHub Pages'ga avtomatik chiqadi.
+
+Suratlar Wikimedia Commons'dan. Muallif va litsenziyalar `js/data.js` dagi `CREDITS` ro'yxatida va sayt pastida ko'rsatilgan.
